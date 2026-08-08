@@ -1,0 +1,21 @@
+{
+  "method": "pca",
+  "threshold": 1.4868867054603183,
+  "precision": 0.8845050215208035,
+  "recall": 0.880085653104925,
+  "f1": 0.8822898032200358,
+  "roc_auc": 0.9317040823375009,
+  "confusion": {
+    "tp": 1233,
+    "fp": 161,
+    "fn": 168,
+    "tn": 1389
+  },
+  "false_positive_rate": 0.10387096774193548,
+  "detection_latency_s": {
+    "encoder:drift": 1.34,
+    "imu:noise_spike": 0.0,
+    "proximity:dropout": 0.0,
+    "actuator:actuator_lag": 0.34
+  }
+}

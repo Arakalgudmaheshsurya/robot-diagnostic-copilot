@@ -1,0 +1,2 @@
+[console_scripts]
+robotcopilot-sim = robotcopilot.run:main

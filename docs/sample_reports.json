@@ -1,0 +1,278 @@
+[
+  {
+    "injected_fault": "encoder:drift",
+    "anomaly_score": 8.007461384178608,
+    "evidence": {
+      "t": 22.0,
+      "n_samples": 50,
+      "anomaly_score": 8.007,
+      "top_deviations": [
+        {
+          "channel": "resid_v",
+          "value": 0.1253,
+          "baseline_mean": -0.0003,
+          "z_score": 11.75,
+          "direction": "above"
+        },
+        {
+          "channel": "enc_left",
+          "value": 10.4653,
+          "baseline_mean": 6.2124,
+          "z_score": 3.24,
+          "direction": "above"
+        },
+        {
+          "channel": "enc_right",
+          "value": 10.4612,
+          "baseline_mean": 6.7205,
+          "z_score": 3.04,
+          "direction": "above"
+        },
+        {
+          "channel": "prox_left",
+          "value": 0.8294,
+          "baseline_mean": 2.144,
+          "z_score": -1.59,
+          "direction": "below"
+        },
+        {
+          "channel": "prox_right",
+          "value": 2.4865,
+          "baseline_mean": 2.1411,
+          "z_score": 0.59,
+          "direction": "above"
+        }
+      ],
+      "residual_summary": {
+        "resid_v": 0.1253,
+        "resid_omega": -0.0014,
+        "resid_gyro": -0.0012
+      },
+      "command_summary": {
+        "cmd_v": 0.22,
+        "cmd_omega": 0.0005
+      },
+      "proximity_min": 0.764,
+      "proximity_dropout_ratio": 0.0,
+      "notes": []
+    },
+    "report": {
+      "summary": "Anomaly at t=22.0s (score 8.007): Encoder drift \u2014 wheel-speed readings inconsistent with commanded motion.",
+      "affected_subsystem": "wheel_encoders",
+      "likely_fault": "Encoder drift \u2014 wheel-speed readings inconsistent with commanded motion.",
+      "severity": "high",
+      "confidence": "high",
+      "recommended_action": "Recalibrate wheel encoders; inspect encoder discs for slippage or debris.",
+      "reasoning": "Largest baseline deviations: resid_v (z=+11.8, above), enc_left (z=+3.2, above), enc_right (z=+3.0, above). Residuals: resid_v=0.1253, resid_omega=-0.0014, resid_gyro=-0.0012.",
+      "source": "offline"
+    }
+  },
+  {
+    "injected_fault": "imu:noise_spike",
+    "anomaly_score": 303.33745801021314,
+    "evidence": {
+      "t": 29.68,
+      "n_samples": 50,
+      "anomaly_score": 303.337,
+      "top_deviations": [
+        {
+          "channel": "resid_gyro",
+          "value": 0.4494,
+          "baseline_mean": -0.0001,
+          "z_score": 25.38,
+          "direction": "above"
+        },
+        {
+          "channel": "accel_x",
+          "value": 0.3825,
+          "baseline_mean": 0.0033,
+          "z_score": 2.74,
+          "direction": "above"
+        },
+        {
+          "channel": "prox_right",
+          "value": 2.7052,
+          "baseline_mean": 2.1411,
+          "z_score": 0.96,
+          "direction": "above"
+        },
+        {
+          "channel": "gyro_z",
+          "value": 0.5255,
+          "baseline_mean": 0.1047,
+          "z_score": 0.95,
+          "direction": "above"
+        },
+        {
+          "channel": "prox_left",
+          "value": 2.8191,
+          "baseline_mean": 2.144,
+          "z_score": 0.82,
+          "direction": "above"
+        }
+      ],
+      "residual_summary": {
+        "resid_v": -0.0032,
+        "resid_omega": 0.0009,
+        "resid_gyro": 0.4494
+      },
+      "command_summary": {
+        "cmd_v": 0.2152,
+        "cmd_omega": 0.0751
+      },
+      "proximity_min": 0.007,
+      "proximity_dropout_ratio": 0.04,
+      "notes": [
+        "a proximity beam briefly read ~0 m (likely a real obstacle, not a sustained dropout)"
+      ]
+    },
+    "report": {
+      "summary": "Anomaly at t=29.68s (score 303.337): IMU disturbance \u2014 inertial readings diverging from encoder-derived motion (noise/EMI).",
+      "affected_subsystem": "imu",
+      "likely_fault": "IMU disturbance \u2014 inertial readings diverging from encoder-derived motion (noise/EMI).",
+      "severity": "high",
+      "confidence": "high",
+      "recommended_action": "Inspect IMU mounting and shielding; check for loose connectors or nearby EMI sources.",
+      "reasoning": "Largest baseline deviations: resid_gyro (z=+25.4, above), accel_x (z=+2.7, above), prox_right (z=+1.0, above). Residuals: resid_v=-0.0032, resid_omega=0.0009, resid_gyro=0.4494.",
+      "source": "offline"
+    }
+  },
+  {
+    "injected_fault": "proximity:dropout",
+    "anomaly_score": 2.4918923784907876,
+    "evidence": {
+      "t": 41.8,
+      "n_samples": 50,
+      "anomaly_score": 2.492,
+      "top_deviations": [
+        {
+          "channel": "cmd_v",
+          "value": 0.0077,
+          "baseline_mean": 0.2137,
+          "z_score": -8.85,
+          "direction": "below"
+        },
+        {
+          "channel": "enc_right",
+          "value": 0.342,
+          "baseline_mean": 6.7205,
+          "z_score": -5.18,
+          "direction": "below"
+        },
+        {
+          "channel": "enc_left",
+          "value": 0.161,
+          "baseline_mean": 6.2124,
+          "z_score": -4.61,
+          "direction": "below"
+        },
+        {
+          "channel": "prox_right",
+          "value": 0.0,
+          "baseline_mean": 2.1411,
+          "z_score": -3.63,
+          "direction": "below"
+        },
+        {
+          "channel": "prox_centre",
+          "value": 0.0,
+          "baseline_mean": 2.2552,
+          "z_score": -2.9,
+          "direction": "below"
+        }
+      ],
+      "residual_summary": {
+        "resid_v": 0.0006,
+        "resid_omega": -0.0548,
+        "resid_gyro": -0.0034
+      },
+      "command_summary": {
+        "cmd_v": 0.0077,
+        "cmd_omega": 0.0921
+      },
+      "proximity_min": 0.0,
+      "proximity_dropout_ratio": 1.0,
+      "notes": [
+        "a proximity beam reads ~0 m for most of the window (sustained \u2014 consistent with sensor dropout)"
+      ]
+    },
+    "report": {
+      "summary": "Anomaly at t=41.8s (score 2.492): Proximity sensor dropout \u2014 one or more range beams reading zero.",
+      "affected_subsystem": "proximity_sensor",
+      "likely_fault": "Proximity sensor dropout \u2014 one or more range beams reading zero.",
+      "severity": "high",
+      "confidence": "high",
+      "recommended_action": "Check the range-finder wiring/connector and power; verify it is not a real obstacle.",
+      "reasoning": "Largest baseline deviations: cmd_v (z=-8.8, below), enc_right (z=-5.2, below), enc_left (z=-4.6, below). Residuals: resid_v=0.0006, resid_omega=-0.0548, resid_gyro=-0.0034.",
+      "source": "offline"
+    }
+  },
+  {
+    "injected_fault": "actuator:actuator_lag",
+    "anomaly_score": 5.6702421204082745,
+    "evidence": {
+      "t": 55.84,
+      "n_samples": 50,
+      "anomaly_score": 5.67,
+      "top_deviations": [
+        {
+          "channel": "resid_v",
+          "value": -0.0882,
+          "baseline_mean": -0.0003,
+          "z_score": -8.22,
+          "direction": "below"
+        },
+        {
+          "channel": "enc_right",
+          "value": 3.9967,
+          "baseline_mean": 6.7205,
+          "z_score": -2.21,
+          "direction": "below"
+        },
+        {
+          "channel": "enc_left",
+          "value": 3.9936,
+          "baseline_mean": 6.2124,
+          "z_score": -1.69,
+          "direction": "below"
+        },
+        {
+          "channel": "prox_right",
+          "value": 1.3495,
+          "baseline_mean": 2.1411,
+          "z_score": -1.34,
+          "direction": "below"
+        },
+        {
+          "channel": "prox_centre",
+          "value": 1.248,
+          "baseline_mean": 2.2552,
+          "z_score": -1.29,
+          "direction": "below"
+        }
+      ],
+      "residual_summary": {
+        "resid_v": -0.0882,
+        "resid_omega": 0.0002,
+        "resid_gyro": 0.0009
+      },
+      "command_summary": {
+        "cmd_v": 0.22,
+        "cmd_omega": 0.0004
+      },
+      "proximity_min": 1.181,
+      "proximity_dropout_ratio": 0.0,
+      "notes": []
+    },
+    "report": {
+      "summary": "Anomaly at t=55.84s (score 5.67): Actuator underperformance \u2014 measured wheel speed persistently below command.",
+      "affected_subsystem": "actuator",
+      "likely_fault": "Actuator underperformance \u2014 measured wheel speed persistently below command.",
+      "severity": "high",
+      "confidence": "high",
+      "recommended_action": "Check battery voltage and drivetrain; motor may be worn or current-limited.",
+      "reasoning": "Largest baseline deviations: resid_v (z=-8.2, below), enc_right (z=-2.2, below), enc_left (z=-1.7, below). Residuals: resid_v=-0.0882, resid_omega=0.0002, resid_gyro=0.0009.",
+      "source": "offline"
+    }
+  }
+]

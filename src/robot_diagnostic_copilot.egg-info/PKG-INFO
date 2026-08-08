@@ -1,0 +1,73 @@
+Metadata-Version: 2.4
+Name: robot-diagnostic-copilot
+Version: 0.1.0
+Summary: Simulated mobile robot with an embedded-style control stack, ML anomaly detection, and an LLM diagnostic copilot.
+Author: Surya Arakalgud Mahesh
+License: MIT
+Keywords: robotics,ros2,anomaly-detection,llm,embedded,control-systems
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Provides-Extra: ml
+Requires-Dist: numpy>=1.24; extra == "ml"
+Requires-Dist: pandas>=2.0; extra == "ml"
+Requires-Dist: scikit-learn>=1.3; extra == "ml"
+Provides-Extra: copilot
+Requires-Dist: fastapi>=0.110; extra == "copilot"
+Requires-Dist: uvicorn>=0.27; extra == "copilot"
+Requires-Dist: anthropic>=0.40; extra == "copilot"
+Requires-Dist: pydantic>=2.6; extra == "copilot"
+Provides-Extra: viz
+Requires-Dist: matplotlib>=3.7; extra == "viz"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: ruff>=0.4; extra == "dev"
+Provides-Extra: all
+Requires-Dist: numpy>=1.24; extra == "all"
+Requires-Dist: pandas>=2.0; extra == "all"
+Requires-Dist: scikit-learn>=1.3; extra == "all"
+Requires-Dist: fastapi>=0.110; extra == "all"
+Requires-Dist: uvicorn>=0.27; extra == "all"
+Requires-Dist: anthropic>=0.40; extra == "all"
+Requires-Dist: pydantic>=2.6; extra == "all"
+Requires-Dist: matplotlib>=3.7; extra == "all"
+
+# Robot Diagnostic Copilot
+
+A simulated mobile robot running a realistic **embedded-style control stack**
+(sensor pipeline, closed-loop PID control, fault injection), an **ML anomaly
+detection** layer, and an **LLM diagnostic copilot** that turns telemetry into
+human-readable fault reports.
+
+The whole thing runs in pure Python with **zero third-party dependencies for the
+core simulation** — clone it and run it on any machine, no ROS2, Docker, or
+Gazebo required. The pub/sub layer deliberately mirrors the ROS2 node/topic
+model, so the design maps cleanly onto real robotics middleware (see
+[docs/sim-to-real.md](docs/sim-to-real.md)).
+
+## Quickstart
+
+```bash
+pip install -e .            # core sim, no deps
+python -m robotcopilot.run --healthy --out data/healthy.csv   # clean telemetry
+python -m robotcopilot.run --out data/faulty.csv              # labelled faults
+```
+
+## Architecture
+
+```
+World (physics) ──> Sensor nodes (IMU / encoders / proximity)
+                       │            ▲
+                       ▼            │ faults
+                 Message bus  <── Fault injector
+                       │
+        ┌──────────────┼───────────────┐
+   Controller     Telemetry logger   (ML + Copilot layers)
+   (PID + odom)   (CSV feature rows)
+```
+
+## Status
+
+- [x] Core sim + embedded control stack (pub/sub bus, diff-drive plant, sensors, PID, fault injection, telemetry)
+- [x] ML anomaly detection layer (streaming featurizer, IsolationForest + PCA detectors, physics-informed residual features)
+- [ ] LLM diagnostic Copilot service
+- [ ] Dashboard + docs
